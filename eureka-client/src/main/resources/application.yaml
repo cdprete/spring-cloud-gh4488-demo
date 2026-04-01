@@ -1,0 +1,54 @@
+spring:
+  output.ansi.enabled: always
+  threads.virtual.enabled: true
+  application.name: Eureka Client
+  cloud:
+    # Not supported with AOT
+    refresh.enabled: false
+    # Not needed since we don't fetch the Eureka registry
+    discovery.client.health-indicator.enabled: false
+
+server:
+  port: 8080
+  http2.enabled: true
+  compression.enabled: true
+  servlet.jsp.registered: false
+
+management:
+  endpoints.web.exposure.include: "*"
+  endpoint:
+    # Disable some unneeded endpoints by setting the access to none
+    env.access: none
+    conditions.access: none
+    configprops.access: none
+    beans.access: none
+    caches.access: none
+    mappings.access: none
+    features.access: none
+    serviceregistry.access: none
+    health:
+      show-details: always
+      show-components: always
+      # Not needed since we're not running in a Kubernetes environment
+      probes.enabled: false
+  info:
+    os.enabled: true
+    env.enabled: true
+    java.enabled: true
+    process.enabled: true
+  health:
+    diskspace.path: ${user.home}
+    # We have no TLS key material to monitor
+    ssl.enabled: false
+    # Useless since the whole refresh scope is disabled due to AOT
+    refresh.enabled: false
+    # Not needed since we don't fetch the Eureka registry
+    eureka.enabled: false
+
+eureka:
+  instance.hostname: ${HOSTNAME:localhost}
+  client:
+    fetch-registry: false
+    jersey.enabled: false
+    webclient.enabled: true
+    serviceUrl.defaultZone: http://localhost:8761/eureka

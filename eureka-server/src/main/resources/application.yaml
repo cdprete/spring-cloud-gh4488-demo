@@ -1,0 +1,34 @@
+spring:
+  output.ansi.enabled: always
+  cloud:
+    refresh.enabled: false
+    loadbalancer.enabled: false
+  threads.virtual.enabled: true
+  application.name: Eureka Server
+
+server:
+  port: 8761
+  http2.enabled: true
+  compression.enabled: true
+  servlet.jsp.registered: false
+
+management.endpoint.health:
+  show-components: always
+  show-details: always
+management.health:
+  # We have no TLS key material to monitor
+  ssl.enabled: false
+  # Useless since the whole refresh scope is disabled due to AOT
+  refresh.enabled: false
+
+eureka:
+  instance.hostname: ${HOSTNAME:localhost}
+  server:
+    batch-replication: true
+    enable-replicated-request-compression: true
+  client:
+    jersey.enabled: false
+    fetch-registry: false
+    webclient.enabled: true
+    register-with-eureka: false
+    serviceUrl.defaultZone: http://${eureka.instance.hostname}:${server.port}/${server.servlet.context-path:}/eureka
